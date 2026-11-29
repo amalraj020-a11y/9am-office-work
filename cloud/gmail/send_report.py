@@ -34,6 +34,7 @@ RUN_DIR = ROOT / "runs" / RUN_ID
 REPORT_PATH = RUN_DIR / "report.md"
 DELIVERY_PATH = RUN_DIR / "delivery.json"
 RUN_LOG_PATH = ROOT / "run-log.jsonl"
+REPORT_RECIPIENT = "rajasaranyat1@gmail.com"
 
 # Exact pairs manually verified from the businesses' public official pages on
 # 2026-11-14. This is intentionally narrow: a changed URL or address blocks
@@ -221,9 +222,9 @@ def main() -> None:
         f"Report: https://github.com/amalraj020-a11y/9am-office-work/blob/main/"
         f"runs/{RUN_ID}/report.md\n"
     )
-    if not duplicate_exists(address, password, address, summary_subject):
-        send(address, password, address, summary_subject, summary_body)
-        verify_sent(address, password, address, summary_subject)
+    if not duplicate_exists(address, password, REPORT_RECIPIENT, summary_subject):
+        send(address, password, REPORT_RECIPIENT, summary_subject, summary_body)
+        verify_sent(address, password, REPORT_RECIPIENT, summary_subject)
 
     save_result({
         "status": "PASS",

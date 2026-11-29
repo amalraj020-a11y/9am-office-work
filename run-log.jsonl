@@ -39,3 +39,5 @@
 {"runId":"2026-11-24-0900","status":"PASS","business":"Sociomark - Digital Marketing Agency","modelUsed":"qwen3:4b","tests":3,"report":"runs/2026-11-24-0900/report.md"}
 {"runId":"2026-11-29-0900","status":"NO_NEW_VERIFIED_BUSINESS","outreach":"NOT_SENT","report":"runs/2026-11-29-0900/report.md"}
 {"runId": "2026-11-29-0900", "gmailDelivery": "NO_NEW_VERIFIED_BUSINESS"}
+{"runId":"2026-11-29-9am","status":"NO_NEW_VERIFIED_BUSINESS","outreach":"NOT_SENT","report":"runs/2026-11-29-9am/report.md"}
+{"runId": "2026-11-29-9am", "gmailDelivery": "NO_NEW_VERIFIED_BUSINESS"}

@@ -160,6 +160,14 @@ def recipient_is_public(official_source: str, recipient: str, saved_evidence: st
 
 
 def main() -> None:
+    if DELIVERY_PATH.exists():
+        try:
+            previous = json.loads(DELIVERY_PATH.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            previous = {}
+        if previous.get("status") in {"PASS", "NO_NEW_VERIFIED_BUSINESS"}:
+            print(f"Gmail delivery already recorded for {RUN_ID}; skipping duplicate work")
+            return
     if not REPORT_PATH.exists():
         raise FileNotFoundError(f"Report does not exist: {REPORT_PATH}")
 

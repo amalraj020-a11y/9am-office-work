@@ -58,3 +58,5 @@
 {"runId": "2026-11-30-9pm", "gmailDelivery": "NO_NEW_VERIFIED_BUSINESS"}
 {"runId":"2026-12-01-2100","status":"NO_NEW_VERIFIED_BUSINESS","outreach":"NOT_SENT","report":"runs/2026-12-01-2100/report.md"}
 {"runId": "2026-12-01-2100", "gmailDelivery": "NO_NEW_VERIFIED_BUSINESS"}
+{"runId":"2026-12-01-9am","status":"NO_NEW_VERIFIED_BUSINESS","outreach":"NOT_SENT","report":"runs/2026-12-01-9am/report.md"}
+{"runId": "2026-12-01-9am", "gmailDelivery": "NO_NEW_VERIFIED_BUSINESS"}

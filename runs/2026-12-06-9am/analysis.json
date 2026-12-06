@@ -1,0 +1,52 @@
+{
+  "runId": "2026-12-06-9am",
+  "business": {
+    "name": "Kings Service Apartment",
+    "url": "https://chennaiserviceapartments.com/",
+    "email": "info@staykings.com",
+    "identity": [
+      "kings",
+      "service",
+      "apartment"
+    ],
+    "hypothesis": "small business enquiries may require manual qualification, routing, missing-detail follow-up, and status tracking."
+  },
+  "modelUsed": "qwen3:4b",
+  "modelErrors": [],
+  "sourceFailures": [
+    "Shuchi Laundry: already processed",
+    "GoCaters: already processed",
+    "Doorstep Fix: already processed",
+    "MobileMistri: already processed",
+    "Viva Laundry: already processed",
+    "EasyLaundry: already processed",
+    "MyKhana: already processed",
+    "Sri Sankara Vidyalaya Matriculation Higher Secondary School: identity check failed",
+    "Ammayi Eye Hospital: public email not shown on official site",
+    "Black Box: identity check failed",
+    "Lakshmi Nest: official URL is not HTTPS",
+    "G. R. Hospital & Fertility Centre: official URL is not HTTPS",
+    "Christudas Orthopaedic Speciality Hospital: public email not shown on official site",
+    "Diana Nursery & Primary School: official URL is not HTTPS",
+    "Dr.Agarwal's Eye Hospital Ltd., Anna Nagar: public email not shown on official site",
+    "National Public School: public email not shown on official site",
+    "MIOT Hospital Blood Bank: official URL is not HTTPS",
+    "The Institute of Child Health and Hospital for Children's Blood Bank: fetch failed",
+    "Ducen IT: identity check failed",
+    "Pandian Computers Chennai: fetch failed",
+    "சட்ட பஞ்சாயத்து இயக்கம்: identity check failed",
+    "City Tower Hospitals: official URL is not HTTPS",
+    "K.J. Hospital: official URL is not HTTPS",
+    "Shanthi Tailors Pvt Ltd: fetch failed",
+    "Madras Medical Mission Hospital - Institute of Cardio Vascular Diseases: official URL is not HTTPS"
+  ],
+  "analysis": {
+    "problem_hypothesis": "small business enquiries may require manual qualification, routing, missing-detail follow-up, and status tracking. This is a hypothesis to validate with the business.",
+    "solution": "An AI-assisted enquiry qualification workflow that extracts the request type, location, urgency, and missing fields, then produces a structured lead and draft follow-up.",
+    "inputs": "Public website enquiry or booking text, customer name and contact details, requested service, location, and preferred date or slot.",
+    "processing": "Validate required fields, classify intent and urgency, extract service and location, detect missing information, and route the enquiry for follow-up.",
+    "outputs": "A structured lead record, priority score, missing-information checklist, routing suggestion, and draft response for review.",
+    "business_value": "Less manual triage, faster follow-up, more consistent records, and fewer incomplete bookings.",
+    "model_quality_note": "qwen3:4b omitted required fields; the evidence-based baseline was used."
+  }
+}

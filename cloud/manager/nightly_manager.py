@@ -230,7 +230,6 @@ def sent_exists(address: str, password: str, recipient: str, subject: str) -> bo
         status, data = imap.uid("SEARCH", None, "X-GM-RAW", f'"{query}"')
         return status == "OK" and bool((data[0] or b"").split())
 
-
 def send_report(subject: str, body: str):
     address = os.getenv("GMAIL_ADDRESS", "").strip().lower()
     password = os.getenv("GMAIL_APP_PASSWORD", "").replace(" ", "")

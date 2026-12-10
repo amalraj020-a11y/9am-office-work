@@ -12,7 +12,7 @@ import ssl
 import time
 import urllib.parse
 import urllib.request
-from datetime import datetime
+from datetime import datetime, timedelta
 from email import message_from_bytes
 from email.header import decode_header, make_header
 from email.message import EmailMessage
@@ -24,7 +24,16 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[2]
 SLOT = re.sub(r"[^a-zA-Z0-9_-]", "-", os.getenv("AMALA_SLOT", "manual"))
-DAY = datetime.now(ZoneInfo("Asia/Kolkata")).strftime("%Y-%m-%d")
+def scheduled_day() -> str:
+    now = datetime.now(ZoneInfo("Asia/Kolkata"))
+    schedule = os.getenv("AMALA_SCHEDULE", "").strip()
+    hour = {"30 3 * * *": 9, "30 15 * * *": 21}.get(schedule)
+    if hour is not None and now.hour < hour:
+        now -= timedelta(days=1)
+    return now.strftime("%Y-%m-%d")
+
+
+DAY = scheduled_day()
 RUN_ID = f"{DAY}-{SLOT}"
 RUN_DIR = ROOT / "runs" / RUN_ID
 REPORT_PATH = RUN_DIR / "report.md"
@@ -245,6 +254,14 @@ def recipient_is_public(official_source: str, recipient: str, saved_evidence: st
 
 
 def main() -> None:
+    if DELIVERY_PATH.exists():
+        try:
+            previous = json.loads(DELIVERY_PATH.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            previous = {}
+        if previous.get("status") in {"PASS", "NO_NEW_VERIFIED_BUSINESS"}:
+            print(f"Gmail delivery already recorded for {RUN_ID}; skipping duplicate work")
+            return
     if not REPORT_PATH.exists():
         raise FileNotFoundError(f"Report does not exist: {REPORT_PATH}")
 
@@ -259,6 +276,14 @@ def main() -> None:
         return
 
     report = REPORT_PATH.read_text(encoding="utf-8")
+    if "- Status: NO_NEW_VERIFIED_BUSINESS" in report:
+        save_result({
+            "status": "NO_NEW_VERIFIED_BUSINESS",
+            "outreach": "NOT_SENT",
+            "reason": "No new independently verified business remained; repeat outreach was blocked.",
+        })
+        print("Gmail delivery skipped: no new independently verified business; no client email sent")
+        return
     business = report_field(report, "Business")
     official_source = report_field(report, "Official source")
     recipient = report_field(report, "Public email").lower()

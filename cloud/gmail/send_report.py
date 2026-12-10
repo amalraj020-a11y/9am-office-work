@@ -259,7 +259,7 @@ def main() -> None:
             previous = json.loads(DELIVERY_PATH.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):
             previous = {}
-        if previous.get("status") in {"PASS", "NO_NEW_VERIFIED_BUSINESS"}:
+        if previous.get("status") == "PASS":
             print(f"Gmail delivery already recorded for {RUN_ID}; skipping duplicate work")
             return
     if not REPORT_PATH.exists():
@@ -277,12 +277,41 @@ def main() -> None:
 
     report = REPORT_PATH.read_text(encoding="utf-8")
     if "- Status: NO_NEW_VERIFIED_BUSINESS" in report:
+        try:
+            reply_alerts = notify_client_replies(address, password)
+            reply_status = "PASS"
+        except Exception as error:
+            reply_alerts = 0
+            reply_status = f"FAIL: {str(error)[:200]}"
+        summary_subject = f"Amala {SLOT} run — {DAY}"
+        summary_body = (
+            f"Amala office run {RUN_ID} completed.\n\n"
+            "No new independently verified business was available, so no client email was sent.\n"
+            f"Reply monitoring: {reply_status}; new reply notifications: {reply_alerts}.\n"
+            "Paid API cost: ₹0.\n"
+            f"Report: https://github.com/amalraj020-a11y/9am-office-work/blob/main/"
+            f"runs/{RUN_ID}/report.md\n"
+        )
+        if not duplicate_exists(address, password, REPORT_RECIPIENT, summary_subject):
+            send(address, password, REPORT_RECIPIENT, summary_subject, summary_body)
+            verify_sent(address, password, REPORT_RECIPIENT, summary_subject)
+            owner_report_status = "SENT_VERIFIED"
+        else:
+            owner_report_status = "SKIPPED_DUPLICATE"
+        if reply_status != "PASS" and "Reply monitoring status:" not in report:
+            report += f"\nReply monitoring status: {reply_status}\n"
+            REPORT_PATH.write_text(report, encoding="utf-8")
         save_result({
             "status": "NO_NEW_VERIFIED_BUSINESS",
             "outreach": "NOT_SENT",
             "reason": "No new independently verified business remained; repeat outreach was blocked.",
+            "ownerReport": owner_report_status,
+            "ownerReportRecipient": REPORT_RECIPIENT,
+            "clientReplyNotifications": reply_alerts,
+            "clientReplyRecipient": CLIENT_REPLY_RECIPIENT,
+            "replyMonitoring": reply_status,
         })
-        print("Gmail delivery skipped: no new independently verified business; no client email sent")
+        print(f"Gmail delivery: no new prospect; client email not sent; ownerReport={owner_report_status}; replyMonitoring={reply_status}")
         return
     business = report_field(report, "Business")
     official_source = report_field(report, "Official source")

@@ -13,7 +13,7 @@ The workflow has a **₹0 paid-API budget**. AWS Lambda and EventBridge usage is
 | 3. Design solution | Defines the proposed automation's inputs, processing, outputs, and expected value. | Analysis and daily report |
 | 4. Build prototype | Creates a small Python enquiry-qualification prototype using synthetic data only. | `prototype/src/qualify.py` |
 | 5. Test | Runs the Python unit-test suite and stops the run if a test fails. | Test output in `report.md` |
-| 6. Prepare outreach | Produces a personalized email draft for review. The scheduled workflow does not send it. | Draft inside `report.md` |
+| 6. Outreach | Sends a personalized first email automatically when the official contact and channel pass verification and jurisdiction rules; otherwise records why it skipped. | Delivery status in `delivery.json` and `report.md` |
 | 7. Record work | Writes dated evidence, analysis, source code, tests, and the final report. | `runs/YYYY-MM-DD-SLOT/` |
 | 8. Publish | Commits and pushes a successful run to `main`. A push failure makes the workflow fail instead of reporting false success. | Git commit and `run-log.jsonl` |
 | 9. Report | Prints a compact result in the GitHub Actions run and records the report in the repository. | Actions log and daily report |
@@ -49,7 +49,7 @@ No customer production data is used, and this repository is not a production dep
 | Git | Versions every successful run. | Free runner |
 | GitHub | Stores reports, prototypes, evidence, and test results. | Public repository; free account features |
 
-Gmail credentials are stored only as encrypted GitHub Actions secrets. The cloud runner verifies the recipient against saved official-site evidence, checks Gmail for duplicates, sends authorized initial outreach, verifies the message in Sent, and records the result in `delivery.json`. Google Sheets, WhatsApp, and Telegram credentials are not stored in this public repository.
+Gmail credentials are stored only as encrypted GitHub Actions secrets. The cloud runner verifies a business email against official-site evidence, checks Gmail for duplicates and prior replies, sends eligible first-contact outreach under the standing owner authorization, verifies delivery in Sent, and records the result in `delivery.json`. Client-reply notifications go to `rajasaranyaraj20@gmail.com`; scheduled run reports go to `rajasaranyat1@gmail.com`. Client replies are surfaced for the owner; Amala does not send substantive replies autonomously. Google Sheets, WhatsApp, and Telegram credentials are not stored in this public repository. The operative model instructions are in `AMALA_SYSTEM_PROMPT.md` and are loaded into Ollama for each analysis.
 
 Groq is not required by this workflow and is not enabled as a paid fallback. The permitted model order is strictly `qwen3:4b`, then `gemma3:1b`.
 
@@ -83,9 +83,10 @@ A run is successful only when:
 
 If research, both models, tests, commit, or push fails, the scheduler records a failure. Amala must report the real error and must not claim that unfinished integrations succeeded.
 
-## Approval and business-safety rules
+## Operating policy and business-safety rules
 
-- Scheduled outreach is **draft-only**. Sending email requires authorization under the configured operating rules.
+- Amala is authorized to send a personalized first-contact email without per-message approval when the official business contact is verified and the channel is eligible under applicable destination-country rules. Uncertain cases are skipped and logged. Opt-outs suppress future outreach.
+- Amala sends notifications about client replies to `rajasaranyaraj20@gmail.com` and run reports to `rajasaranyat1@gmail.com`. She does not autonomously send substantive replies or make business commitments.
 - A sent introductory email does not authorize a price, contract, production deployment, or customer-data access.
 - The ₹0 budget controls Amala's operating spend; it does **not** promise free development to a customer.
 - Prices, delivery dates, contractual commitments, and final proposals require approval.
@@ -95,7 +96,7 @@ If research, both models, tests, commit, or push fails, the scheduler records a 
 
 ## Daily output and review
 
-Open the newest directory under `runs/` and read `report.md`. It contains the business source, evidence summary, problem hypothesis, proposed solution, model used, prototype location, actual test result, outreach draft, cost status, and next steps.
+Open the newest directory under `runs/` and read `report.md`. It contains the business source, evidence summary, problem hypothesis, proposed solution, model used, prototype location, actual test result, outreach message and verified delivery status, cost status, and next steps.
 
 The latest controlled run is stored in `runs/2026-10-20/`. Its prototype completed **3/3 automated tests** and was pushed to GitHub. That result applies only to that recorded run; future runs must produce their own verified status.
 

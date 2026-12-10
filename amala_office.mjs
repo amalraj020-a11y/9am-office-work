@@ -143,13 +143,17 @@ async function selectBusiness(day) {
       "https://overpass-api.de/api/interpreter",
       "https://overpass.kumi.systems/api/interpreter",
       "https://overpass.private.coffee/api/interpreter",
+      "https://overpass.nchc.org.tw/api/interpreter",
+      "https://overpass.openstreetmap.ru/api/interpreter",
+      "https://overpass.osm.ch/api/interpreter",
+      "https://overpass.osm.jp/api/interpreter",
     ]) {
       try {
         const response = await fetch(endpoint, {
           method: "POST",
           headers: { "content-type": "application/x-www-form-urlencoded", "user-agent": "AmalaBusinessResearch/3.0" },
           body: new URLSearchParams({ data: query }),
-          signal: AbortSignal.timeout(45_000),
+          signal: AbortSignal.timeout(30_000),
         });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         payload = await response.json();
@@ -204,17 +208,18 @@ async function selectBusiness(day) {
 function baselineAnalysis(business) {
   return {
     problem_hypothesis: `${business.hypothesis} This is a hypothesis to validate with the business.`,
-    solution: "An AI-assisted enquiry qualification workflow that extracts the request type, location, urgency, and missing fields, then produces a structured lead and draft follow-up.",
+    solution: "An AI-assisted enquiry qualification workflow that extracts the request type, location, urgency, and missing fields, then produces a structured lead and suggested follow-up.",
     inputs: "Public website enquiry or booking text, customer name and contact details, requested service, location, and preferred date or slot.",
     processing: "Validate required fields, classify intent and urgency, extract service and location, detect missing information, and route the enquiry for follow-up.",
-    outputs: "A structured lead record, priority score, missing-information checklist, routing suggestion, and draft response for review.",
+    outputs: "A structured lead record, priority score, missing-information checklist, routing suggestion, and suggested response.",
     business_value: "Less manual triage, faster follow-up, more consistent records, and fewer incomplete bookings.",
   };
 }
 
 async function callOllama(model, business, evidence) {
   const prompt = `Return concise JSON with keys problem_hypothesis, solution, inputs, processing, outputs, business_value. Business: ${business.name}. Official website: ${business.url}. Public evidence: ${evidence.slice(0, 5000)}. Starting hypothesis: ${business.hypothesis} Label the operational problem as a hypothesis. Propose an enquiry or booking automation grounded in the evidence. Do not invent customer data, internal metrics, prices, or confirmed pain points.`;
-  const response = await fetch("http://127.0.0.1:11434/api/generate", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ model, prompt, stream: false, format: "json", think: false, options: { temperature: 0.1, num_predict: 600 } }), signal: AbortSignal.timeout(180_000) });
+  const system = await readFile(path.join(HERE, "AMALA_SYSTEM_PROMPT.md"), "utf8");
+  const response = await fetch("http://127.0.0.1:11434/api/generate", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ model, system, prompt, stream: false, format: "json", think: false, options: { temperature: 0.1, num_predict: 600 } }), signal: AbortSignal.timeout(180_000) });
   if (!response.ok) throw new Error(`Ollama ${model} HTTP ${response.status}`);
   const result = await response.json();
   if (!result.response) throw new Error(`Ollama ${model} returned no response`);
@@ -265,8 +270,8 @@ async function main() {
   if (tests.status !== 0) throw new Error(`Prototype tests failed:\n${testOutput}`);
 
   const recipientLine = business.email ? `Public email: ${business.email}` : "Public email: not verified; no email may be sent";
-  const draft = `Subject: Idea to streamline ${business.name} enquiries\n\nHello ${business.name} team,\n\nI reviewed the enquiry and service information on your public website. A possible opportunity—subject to your confirmation—is automatically sorting incoming requests by service, location, urgency, preferred time, and missing details. Multimax prepared a small prototype using synthetic data only. If useful, I can share a short demonstration.\n\nRegards,\nAmala\nMultimax`;
-  const report = `# Amala Office Report — ${runId}\n\n- Business: ${business.name}\n- Official source: ${business.url}\n- ${recipientLine}\n- Evidence: official website fetched and identity-checked successfully\n- Hypothesis: ${analysis.problem_hypothesis}\n- Solution: ${analysis.solution}\n- Inputs: ${analysis.inputs}\n- Processing: ${analysis.processing}\n- Outputs: ${analysis.outputs}\n- Expected value: ${analysis.business_value}\n- Model: Ollama ${modelUsed}${modelErrors.length ? ` (earlier attempt: ${modelErrors.join("; ")})` : ""}\n- OpenClaw: checked by the GitHub workflow before execution\n- Prototype: runs/${runId}/prototype\n- Tests: PASS — 3 automated tests\n- Outreach: draft prepared; cloud Gmail credentials are not configured\n- Actual paid API cost: ₹0\n- Source fallback notes: ${sourceFailures.length ? sourceFailures.join("; ") : "none"}\n\n## Draft email\n\n${draft}\n\n## Test output\n\n\`\`\`\n${testOutput}\n\`\`\`\n`;
+  const outreachMessage = `Subject: Idea to streamline ${business.name} enquiries\n\nHello ${business.name} team,\n\nI reviewed the enquiry and service information on your public website. A possible opportunity—subject to your confirmation—is automatically sorting incoming requests by service, location, urgency, preferred time, and missing details. Multimax prepared a small prototype using synthetic data only. If useful, I can share a short demonstration.\n\nRegards,\nAmala\nMultimax`;
+  const report = `# Amala Office Report — ${runId}\n\n- Business: ${business.name}\n- Official source: ${business.url}\n- ${recipientLine}\n- Evidence: official website fetched and identity-checked successfully\n- Hypothesis: ${analysis.problem_hypothesis}\n- Solution: ${analysis.solution}\n- Inputs: ${analysis.inputs}\n- Processing: ${analysis.processing}\n- Outputs: ${analysis.outputs}\n- Expected value: ${analysis.business_value}\n- Model: Ollama ${modelUsed}${modelErrors.length ? ` (earlier attempt: ${modelErrors.join("; ")})` : ""}\n- OpenClaw: checked by the GitHub workflow before execution\n- Prototype: runs/${runId}/prototype\n- Tests: PASS — 3 automated tests\n- Outreach: awaiting verified automated delivery result\n- Actual paid API cost: ₹0\n- Source fallback notes: ${sourceFailures.length ? sourceFailures.join("; ") : "none"}\n\n## Initial outreach message\n\n${outreachMessage}\n\n## Test output\n\n\`\`\`\n${testOutput}\n\`\`\`\n`;
   await writeFile(path.join(runDir, "official-site-evidence.txt"), evidence.slice(0, 20_000), "utf8");
   await writeFile(path.join(runDir, "analysis.json"), JSON.stringify({ runId, business, modelUsed, modelErrors, sourceFailures, analysis }, null, 2), "utf8");
   await writeFile(reportPath, report, "utf8");
@@ -282,7 +287,7 @@ async function main() {
     if (push.status !== 0) throw new Error(`GitHub push failed: ${(push.stderr || push.stdout).trim()}`);
   } else if (staged.status !== 0) throw new Error(`Git staged-change check failed: ${(staged.stderr || staged.stdout).trim()}`);
 
-  console.log(`🤖 Amala — ${SLOT} Office Workflow PASS\nBusiness: ${business.name}\nOfficial source: ${business.url}\nProblem: ${analysis.problem_hypothesis}\nSolution: ${analysis.solution}\nModel: Ollama ${modelUsed}\nPrototype tests: 3/3 passed\nOutreach: draft prepared\nGitHub: daily artifacts committed and pushed\nCost: ₹0\nReport: runs/${runId}/report.md`);
+  console.log(`🤖 Amala — ${SLOT} Office Workflow PASS\nBusiness: ${business.name}\nOfficial source: ${business.url}\nProblem: ${analysis.problem_hypothesis}\nSolution: ${analysis.solution}\nModel: Ollama ${modelUsed}\nPrototype tests: 3/3 passed\nOutreach: handed to verified delivery workflow\nGitHub: daily artifacts committed and pushed\nCost: ₹0\nReport: runs/${runId}/report.md`);
 }
 
 main().catch(async (error) => {

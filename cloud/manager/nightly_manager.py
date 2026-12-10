@@ -20,6 +20,7 @@ from openpyxl import Workbook, load_workbook
 
 
 IST = ZoneInfo("Asia/Kolkata")
+REPORT_RECIPIENT = "rajasaranyat1@gmail.com"
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / "management"
 WORKBOOK = OUTPUT / "amala-openclaw-control.xlsx"
@@ -221,11 +222,11 @@ def select_all_mail(imap):
         raise RuntimeError("Unable to open Gmail All Mail")
 
 
-def sent_exists(address: str, password: str, subject: str) -> bool:
+def sent_exists(address: str, password: str, recipient: str, subject: str) -> bool:
     with imaplib.IMAP4_SSL("imap.gmail.com", 993, ssl_context=ssl.create_default_context()) as imap:
         imap.login(address, password)
         select_all_mail(imap)
-        query = f'in:sent to:{address} subject:"{subject}"'.replace('"', '\\"')
+        query = f'in:sent to:{recipient} subject:"{subject}"'.replace('"', '\\"')
         status, data = imap.uid("SEARCH", None, "X-GM-RAW", f'"{query}"')
         return status == "OK" and bool((data[0] or b"").split())
 
@@ -235,11 +236,11 @@ def send_report(subject: str, body: str):
     password = os.getenv("GMAIL_APP_PASSWORD", "").replace(" ", "")
     if address != "amalaraj020@gmail.com" or not password:
         raise RuntimeError("Configured Gmail account is missing or is not amalaraj020@gmail.com")
-    if sent_exists(address, password, subject):
+    if sent_exists(address, password, REPORT_RECIPIENT, subject):
         return "SKIPPED_DUPLICATE"
     message = EmailMessage()
     message["From"] = address
-    message["To"] = address
+    message["To"] = REPORT_RECIPIENT
     message["Subject"] = subject
     message.set_content(body)
     message.add_attachment(
@@ -252,7 +253,7 @@ def send_report(subject: str, body: str):
         smtp.login(address, password)
         smtp.send_message(message)
     for _ in range(6):
-        if sent_exists(address, password, subject):
+        if sent_exists(address, password, REPORT_RECIPIENT, subject):
             return "SENT_VERIFIED"
         time.sleep(5)
     raise RuntimeError("Gmail accepted the report but it was not verified in Sent")

@@ -121,3 +121,4 @@
 {"runId": "2026-12-09-9pm", "gmailDelivery": "NO_NEW_VERIFIED_BUSINESS"}
 {"runId":"2026-12-10-2100","status":"NO_NEW_VERIFIED_BUSINESS","outreach":"NOT_SENT","report":"runs/2026-12-10-2100/report.md"}
 {"runId": "2026-12-10-2100", "gmailDelivery": "NO_NEW_VERIFIED_BUSINESS"}
+{"runId":"2026-12-17-0900","status":"FAILED","startedAt":"2026-12-17T03:30:43Z","finishedAt":"2026-12-17T03:33:48Z","cloudRun":"GitHub Actions ubuntu-latest","officeWorkflowStep":"SUCCESS","gmailDeliveryStep":"FAILED","business":"NOT_VERIFIED","model":"NOT_VERIFIED","tests":"NOT_VERIFIED","outreach":"NOT_CONFIRMED_SENT","report":"management/2026-12-17-0900.md","evidence":"https://github.com/amalraj020-a11y/9am-office-work/actions/runs/49968218702"}

@@ -232,7 +232,11 @@ def sent_exists(address: str, password: str, recipient: str, subject: str) -> bo
 
 def send_report(subject: str, body: str):
     address = os.getenv("GMAIL_ADDRESS", "").strip().lower()
-    password = os.getenv("GMAIL_APP_PASSWORD", "").replace(" ", "")
+    # Drop every kind of whitespace: a pasted app password often carries a trailing
+    # newline, which makes Gmail reject the IMAP LOGIN with "Failed to parse your command".
+    password = "".join(os.getenv("GMAIL_APP_PASSWORD", "").split())
+    if password and not (len(password) == 16 and password.isalpha() and password.isascii()):
+        print("Warning: GMAIL_APP_PASSWORD does not look like a 16-letter Google app password")
     if address != "amalaraj020@gmail.com" or not password:
         raise RuntimeError("Configured Gmail account is missing or is not amalaraj020@gmail.com")
     if sent_exists(address, password, REPORT_RECIPIENT, subject):

@@ -110,17 +110,25 @@ def gmail_query(imap: imaplib.IMAP4_SSL, query: str) -> list[bytes]:
     return (data[0] or b"").split()
 
 
+def subject_query(subject: str) -> str:
+    """Gmail search term for a subject. imaplib only sends ASCII, so a subject with e.g. a long dash is matched by its ASCII words."""
+    if subject.isascii():
+        return f'subject:"{subject}"'
+    words = [re.sub(r"[^\w.-]", "", word) for word in subject.split() if word.isascii()]
+    return "subject:(" + " ".join(word for word in words if word) + ")"
+
+
 def duplicate_exists(address: str, password: str, recipient: str, subject: str) -> bool:
     with connect_imap(address, password) as imap:
         return bool(gmail_query(
             imap,
-            f'(in:sent OR in:drafts) to:{recipient} subject:"{subject}"',
+            f'(in:sent OR in:drafts) to:{recipient} {subject_query(subject)}',
         ))
 
 
 def sent_exists(address: str, password: str, recipient: str, subject: str) -> bool:
     with connect_imap(address, password) as imap:
-        return bool(gmail_query(imap, f'in:sent to:{recipient} subject:"{subject}"'))
+        return bool(gmail_query(imap, f'in:sent to:{recipient} {subject_query(subject)}'))
 
 
 def send(address: str, password: str, recipient: str, subject: str, body: str) -> None:

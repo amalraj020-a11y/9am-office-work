@@ -6,6 +6,7 @@ from __future__ import annotations
 import imaplib
 import json
 import os
+import re
 import smtplib
 import ssl
 import time
@@ -222,11 +223,19 @@ def select_all_mail(imap):
         raise RuntimeError("Unable to open Gmail All Mail")
 
 
+def subject_query(subject: str) -> str:
+    """Gmail search term for a subject. imaplib only sends ASCII, so a subject with e.g. a long dash is matched by its ASCII words."""
+    if subject.isascii():
+        return f'subject:"{subject}"'
+    words = [re.sub(r"[^\w.-]", "", word) for word in subject.split() if word.isascii()]
+    return "subject:(" + " ".join(word for word in words if word) + ")"
+
+
 def sent_exists(address: str, password: str, recipient: str, subject: str) -> bool:
     with imaplib.IMAP4_SSL("imap.gmail.com", 993, ssl_context=ssl.create_default_context()) as imap:
         imap.login(address, password)
         select_all_mail(imap)
-        query = f'in:sent to:{recipient} subject:"{subject}"'.replace('"', '\\"')
+        query = f'in:sent to:{recipient} {subject_query(subject)}'.replace('"', '\\"')
         status, data = imap.uid("SEARCH", None, "X-GM-RAW", f'"{query}"')
         return status == "OK" and bool((data[0] or b"").split())
 

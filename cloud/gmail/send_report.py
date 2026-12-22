@@ -41,6 +41,8 @@ DELIVERY_PATH = RUN_DIR / "delivery.json"
 RUN_LOG_PATH = ROOT / "run-log.jsonl"
 REPLY_STATE_PATH = ROOT / "reply-notifications.json"
 REPORT_RECIPIENT = "rajasaranyat1@gmail.com"
+# Off: 2am-office-work sends one 1 AM email covering every office. Client-reply alerts below are still sent.
+OWNER_RUN_EMAILS = False
 CLIENT_REPLY_RECIPIENT = "rajasaranyaraj20@gmail.com"
 
 # Exact pairs manually verified from the businesses' public official pages on
@@ -304,7 +306,9 @@ def main() -> None:
             f"Report: https://github.com/amalraj020-a11y/9am-office-work/blob/main/"
             f"runs/{RUN_ID}/report.md\n"
         )
-        if not duplicate_exists(address, password, REPORT_RECIPIENT, summary_subject):
+        if not OWNER_RUN_EMAILS:
+            owner_report_status = "IN_DAILY_1AM_EMAIL"
+        elif not duplicate_exists(address, password, REPORT_RECIPIENT, summary_subject):
             send(address, password, REPORT_RECIPIENT, summary_subject, summary_body)
             verify_sent(address, password, REPORT_RECIPIENT, summary_subject)
             owner_report_status = "SENT_VERIFIED"
@@ -372,7 +376,9 @@ def main() -> None:
         f"Report: https://github.com/amalraj020-a11y/9am-office-work/blob/main/"
         f"runs/{RUN_ID}/report.md\n"
     )
-    if not duplicate_exists(address, password, REPORT_RECIPIENT, summary_subject):
+    if not OWNER_RUN_EMAILS:
+        owner_report_status = "IN_DAILY_1AM_EMAIL"
+    elif not duplicate_exists(address, password, REPORT_RECIPIENT, summary_subject):
         send(address, password, REPORT_RECIPIENT, summary_subject, summary_body)
         verify_sent(address, password, REPORT_RECIPIENT, summary_subject)
         owner_report_status = "SENT_VERIFIED"

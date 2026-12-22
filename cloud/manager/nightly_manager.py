@@ -22,6 +22,8 @@ from openpyxl import Workbook, load_workbook
 
 IST = ZoneInfo("Asia/Kolkata")
 REPORT_RECIPIENT = "rajasaranyat1@gmail.com"
+# Off: 2am-office-work sends one 1 AM email covering every office. The Excel and Markdown records are still kept.
+SEND_EMAIL = False
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / "management"
 WORKBOOK = OUTPUT / "amala-openclaw-control.xlsx"
@@ -286,7 +288,7 @@ def main():
     daily_row = workbook(report_day, rows)
     subject, body = render(report_day, rows)
     try:
-        email_status = send_report(subject, body)
+        email_status = send_report(subject, body) if SEND_EMAIL else "IN_DAILY_1AM_EMAIL"
     except Exception as error:
         email_status = "FAILED: " + str(error)[:240]
         finish_workbook(daily_row, email_status)

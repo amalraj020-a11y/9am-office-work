@@ -14,7 +14,7 @@
 - OpenClaw: checked by the GitHub workflow before execution
 - Prototype: runs/2026-12-23-2100/prototype
 - Tests: PASS — 3 automated tests
-- Outreach: awaiting verified automated delivery result
+- Outreach: SKIPPED_UNVERIFIED_OR_NON_ROLE_CONTACT
 - Actual paid API cost: ₹0
 - Source fallback notes: GoCaters: already processed; Doorstep Fix: already processed; MobileMistri: already processed; Viva Laundry: already processed; EasyLaundry: already processed; MyKhana: already processed; Shuchi Laundry: already processed; Manahub: fetch failed; Sai Krishna Neuro Hospital: public email not shown on official site; Swecha Office: HTTP 403; Fehmi Care Hospital: public email not shown on official site; Sree Balaji Hospital: fetch failed; Guru Nanak Care Hospital: public email not shown on official site; Dristi Netralaya Hospital: fetch failed; Freak Photography: public email not shown on official site
 

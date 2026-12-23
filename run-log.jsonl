@@ -126,3 +126,4 @@
 {"runId":"2026-12-20-0900","status":"FAILED","startedAt":"2026-12-20T03:30:43Z","finishedAt":"2026-12-20T03:32:35Z","officeWorkflowStep":"SUCCESS","gmailDeliveryStep":"FAILED","business":"NOT_VERIFIED","model":"NOT_VERIFIED","tests":"NOT_VERIFIED","outreach":"NOT_CONFIRMED_SENT","report":"management/2026-12-20-0900.md","evidence":"https://github.com/amalraj020-a11y/9am-office-work/actions/runs/50575958783"}
 {"runId":"2026-12-23-0900","status":"NO_NEW_VERIFIED_BUSINESS","outreach":"NOT_SENT","report":"runs/2026-12-23-0900/report.md"}
 {"runId": "2026-12-23-0900", "gmailDelivery": "NO_NEW_VERIFIED_BUSINESS"}
+{"runId":"2026-12-23-2100","status":"PASS","business":"Sai Institute Of Arthroscopy And Sports Injury","modelUsed":"gemma3:1b","tests":3,"report":"runs/2026-12-23-2100/report.md"}

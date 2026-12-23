@@ -1,0 +1,45 @@
+{
+  "runId": "2026-12-23-2100",
+  "business": {
+    "name": "Sai Institute Of Arthroscopy And Sports Injury",
+    "url": "https://www.drraghuveer.com/",
+    "email": "drraghuveerreddy3@gmail.com",
+    "identity": [
+      "institute",
+      "arthroscopy",
+      "sports",
+      "injury"
+    ],
+    "hypothesis": "hospital enquiries may require manual qualification, routing, missing-detail follow-up, and status tracking."
+  },
+  "modelUsed": "gemma3:1b",
+  "modelErrors": [
+    "qwen3:4b: The operation was aborted due to timeout"
+  ],
+  "sourceFailures": [
+    "GoCaters: already processed",
+    "Doorstep Fix: already processed",
+    "MobileMistri: already processed",
+    "Viva Laundry: already processed",
+    "EasyLaundry: already processed",
+    "MyKhana: already processed",
+    "Shuchi Laundry: already processed",
+    "Manahub: fetch failed",
+    "Sai Krishna Neuro Hospital: public email not shown on official site",
+    "Swecha Office: HTTP 403",
+    "Fehmi Care Hospital: public email not shown on official site",
+    "Sree Balaji Hospital: fetch failed",
+    "Guru Nanak Care Hospital: public email not shown on official site",
+    "Dristi Netralaya Hospital: fetch failed",
+    "Freak Photography: public email not shown on official site"
+  ],
+  "analysis": {
+    "problem_hypothesis": "hospital enquiries may require manual qualification, routing, missing-detail follow-up, and status tracking. This is a hypothesis to validate with the business.",
+    "solution": "An AI-assisted enquiry qualification workflow that extracts the request type, location, urgency, and missing fields, then produces a structured lead and suggested follow-up.",
+    "inputs": "Public website enquiry or booking text, customer name and contact details, requested service, location, and preferred date or slot.",
+    "processing": "Validate required fields, classify intent and urgency, extract service and location, detect missing information, and route the enquiry for follow-up.",
+    "outputs": "A structured lead record, priority score, missing-information checklist, routing suggestion, and suggested response.",
+    "business_value": "Less manual triage, faster follow-up, more consistent records, and fewer incomplete bookings.",
+    "model_quality_note": "gemma3:1b omitted required fields; the evidence-based baseline was used."
+  }
+}

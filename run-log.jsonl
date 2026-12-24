@@ -130,3 +130,5 @@
 {"runId": "2026-12-23-2100", "gmailDelivery": "PASS"}
 {"runId":"2026-12-24-0900","status":"PASS","business":"Adverlabs","modelUsed":"gemma3:1b","tests":3,"report":"runs/2026-12-24-0900/report.md"}
 {"runId": "2026-12-24-0900", "gmailDelivery": "PASS"}
+{"runId":"2026-12-24-2100","status":"NO_NEW_VERIFIED_BUSINESS","outreach":"NOT_SENT","report":"runs/2026-12-24-2100/report.md"}
+{"runId": "2026-12-24-2100", "gmailDelivery": "NO_NEW_VERIFIED_BUSINESS"}

@@ -1,0 +1,37 @@
+{
+  "runId": "2026-12-24-0900",
+  "business": {
+    "name": "Adverlabs",
+    "url": "https://adverlabs.com/",
+    "email": "info@adverlabs.com",
+    "identity": [
+      "adverlabs"
+    ],
+    "hypothesis": "advertising agency enquiries may require manual qualification, routing, missing-detail follow-up, and status tracking."
+  },
+  "modelUsed": "gemma3:1b",
+  "modelErrors": [
+    "qwen3:4b: Unterminated string in JSON at position 2770 (line 22 column 179)"
+  ],
+  "sourceFailures": [
+    "MobileMistri: already processed",
+    "Viva Laundry: already processed",
+    "EasyLaundry: already processed",
+    "MyKhana: already processed",
+    "Shuchi Laundry: already processed",
+    "GoCaters: already processed",
+    "Doorstep Fix: already processed",
+    "Prakash Kutir B&B: public email not shown on official site",
+    "Express Money: fetch failed",
+    "NIEPA: official URL is not HTTPS"
+  ],
+  "analysis": {
+    "problem_hypothesis": "advertising agency enquiries may require manual qualification, routing, missing-detail follow-up, and status tracking. This is a hypothesis to validate with the business.",
+    "solution": "An AI-assisted enquiry qualification workflow that extracts the request type, location, urgency, and missing fields, then produces a structured lead and suggested follow-up.",
+    "inputs": "Public website enquiry or booking text, customer name and contact details, requested service, location, and preferred date or slot.",
+    "processing": "Validate required fields, classify intent and urgency, extract service and location, detect missing information, and route the enquiry for follow-up.",
+    "outputs": "A structured lead record, priority score, missing-information checklist, routing suggestion, and suggested response.",
+    "business_value": "Less manual triage, faster follow-up, more consistent records, and fewer incomplete bookings.",
+    "model_quality_note": "gemma3:1b omitted required fields; the evidence-based baseline was used."
+  }
+}

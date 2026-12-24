@@ -14,7 +14,7 @@
 - OpenClaw: checked by the GitHub workflow before execution
 - Prototype: runs/2026-12-24-0900/prototype
 - Tests: PASS — 3 automated tests
-- Outreach: awaiting verified automated delivery result
+- Outreach: SENT_VERIFIED to info@adverlabs.com
 - Actual paid API cost: ₹0
 - Source fallback notes: MobileMistri: already processed; Viva Laundry: already processed; EasyLaundry: already processed; MyKhana: already processed; Shuchi Laundry: already processed; GoCaters: already processed; Doorstep Fix: already processed; Prakash Kutir B&B: public email not shown on official site; Express Money: fetch failed; NIEPA: official URL is not HTTPS
 

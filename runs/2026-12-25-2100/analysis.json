@@ -1,0 +1,38 @@
+{
+  "runId": "2026-12-25-2100",
+  "business": {
+    "name": "Hotel Maurya",
+    "url": "https://www.hotelmaurya.com/",
+    "email": "reservations@hotelmaurya.com",
+    "identity": [
+      "hotel",
+      "maurya"
+    ],
+    "hypothesis": "small business enquiries may require manual qualification, routing, missing-detail follow-up, and status tracking."
+  },
+  "modelUsed": "qwen3:4b",
+  "modelErrors": [],
+  "sourceFailures": [
+    "Viva Laundry: already processed",
+    "EasyLaundry: already processed",
+    "MyKhana: already processed",
+    "Shuchi Laundry: already processed",
+    "GoCaters: already processed",
+    "Doorstep Fix: already processed",
+    "MobileMistri: already processed",
+    "Thrillophilia.com: public email not shown on official site",
+    "Orchid-tree: public email not shown on official site",
+    "Hotel Empark: identity check failed",
+    "M S Ramaiah University of Applied Sciences: public email not shown on official site",
+    "Modicare DP Vijayanagar: official URL is not HTTPS"
+  ],
+  "analysis": {
+    "problem_hypothesis": "small business enquiries may require manual qualification, routing, missing-detail follow-up, and status tracking. This is a hypothesis to validate with the business.",
+    "solution": "An AI-assisted enquiry qualification workflow that extracts the request type, location, urgency, and missing fields, then produces a structured lead and suggested follow-up.",
+    "inputs": "Public website enquiry or booking text, customer name and contact details, requested service, location, and preferred date or slot.",
+    "processing": "Validate required fields, classify intent and urgency, extract service and location, detect missing information, and route the enquiry for follow-up.",
+    "outputs": "A structured lead record, priority score, missing-information checklist, routing suggestion, and suggested response.",
+    "business_value": "Less manual triage, faster follow-up, more consistent records, and fewer incomplete bookings.",
+    "model_quality_note": "qwen3:4b omitted required fields; the evidence-based baseline was used."
+  }
+}

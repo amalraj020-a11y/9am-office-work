@@ -138,3 +138,4 @@
 {"runId": "2026-12-25-2100", "gmailDelivery": "PASS"}
 {"runId":"2026-12-26-0900","status":"PASS","business":"Yashoda Super Speciality Hospital, Anand Vihar","modelUsed":"qwen3:4b","tests":3,"report":"runs/2026-12-26-0900/report.md"}
 {"runId": "2026-12-26-0900", "gmailDelivery": "PASS"}
+{"runId":"2026-12-26-2100","status":"PASS","business":"Toit brewery and Resturant","modelUsed":"qwen3:4b","tests":3,"report":"runs/2026-12-26-2100/report.md"}

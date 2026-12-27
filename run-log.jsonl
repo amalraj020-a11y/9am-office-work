@@ -142,3 +142,5 @@
 {"runId": "2026-12-26-2100", "gmailDelivery": "PASS"}
 {"runId":"2026-12-27-0900","status":"PASS","business":"Nice Hospital","modelUsed":"qwen3:4b","tests":3,"report":"runs/2026-12-27-0900/report.md"}
 {"runId": "2026-12-27-0900", "gmailDelivery": "PASS"}
+{"runId":"2026-12-27-2100","status":"NO_NEW_VERIFIED_BUSINESS","outreach":"NOT_SENT","report":"runs/2026-12-27-2100/report.md"}
+{"runId": "2026-12-27-2100", "gmailDelivery": "NO_NEW_VERIFIED_BUSINESS"}

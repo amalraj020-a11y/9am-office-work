@@ -14,7 +14,7 @@
 - OpenClaw: checked by the GitHub workflow before execution
 - Prototype: runs/2026-12-28-0900/prototype
 - Tests: PASS — 3 automated tests
-- Outreach: awaiting verified automated delivery result
+- Outreach: SENT_VERIFIED to contact@salaambaalaktrust.org
 - Actual paid API cost: ₹0
 - Source fallback notes: Doorstep Fix: already processed; MobileMistri: already processed; Viva Laundry: already processed; EasyLaundry: already processed; MyKhana: already processed; Shuchi Laundry: already processed; GoCaters: already processed; Zeeko Networks Pvt. Ltd.: public email not shown on official site; Anant Naad Foundation: public email not shown on official site; Artline The Creation: official URL is not HTTPS; Progressive Infoways: identity check failed; Jaws N Paws: public email not shown on official site; Chandrani Pearls: public email not shown on official site; Santana Delhi Guesthouse: official URL is not HTTPS; Ajay India Tours: fetch failed; Cash For Gold in Delhi: public email not shown on official site; Ajanta: fetch failed; Blue Tokai Coffee Roasters: fetch failed; Gulati: official URL is not HTTPS; NIEPA: official URL is not HTTPS; Hotel Arch: public email not shown on official site; Khurana Digital Color Solution: fetch failed; The Umrao: public email not shown on official site; Manglam Florist: fetch failed; National Association of the Deaf: public email not shown on official site; Dare2Gear: public email not shown on official site
 

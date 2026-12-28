@@ -1,0 +1,53 @@
+{
+  "runId": "2026-12-28-0900",
+  "business": {
+    "name": "Salaam Balaak Trust",
+    "url": "https://www.salaambaalaktrust.com/",
+    "email": "contact@salaambaalaktrust.org",
+    "identity": [
+      "salaam",
+      "balaak",
+      "trust"
+    ],
+    "hypothesis": "small business enquiries may require manual qualification, routing, missing-detail follow-up, and status tracking."
+  },
+  "modelUsed": "qwen3:4b",
+  "modelErrors": [],
+  "sourceFailures": [
+    "Doorstep Fix: already processed",
+    "MobileMistri: already processed",
+    "Viva Laundry: already processed",
+    "EasyLaundry: already processed",
+    "MyKhana: already processed",
+    "Shuchi Laundry: already processed",
+    "GoCaters: already processed",
+    "Zeeko Networks Pvt. Ltd.: public email not shown on official site",
+    "Anant Naad Foundation: public email not shown on official site",
+    "Artline The Creation: official URL is not HTTPS",
+    "Progressive Infoways: identity check failed",
+    "Jaws N Paws: public email not shown on official site",
+    "Chandrani Pearls: public email not shown on official site",
+    "Santana Delhi Guesthouse: official URL is not HTTPS",
+    "Ajay India Tours: fetch failed",
+    "Cash For Gold in Delhi: public email not shown on official site",
+    "Ajanta: fetch failed",
+    "Blue Tokai Coffee Roasters: fetch failed",
+    "Gulati: official URL is not HTTPS",
+    "NIEPA: official URL is not HTTPS",
+    "Hotel Arch: public email not shown on official site",
+    "Khurana Digital Color Solution: fetch failed",
+    "The Umrao: public email not shown on official site",
+    "Manglam Florist: fetch failed",
+    "National Association of the Deaf: public email not shown on official site",
+    "Dare2Gear: public email not shown on official site"
+  ],
+  "analysis": {
+    "problem_hypothesis": "small business enquiries may require manual qualification, routing, missing-detail follow-up, and status tracking. This is a hypothesis to validate with the business.",
+    "solution": "An AI-assisted enquiry qualification workflow that extracts the request type, location, urgency, and missing fields, then produces a structured lead and suggested follow-up.",
+    "inputs": "Public website enquiry or booking text, customer name and contact details, requested service, location, and preferred date or slot.",
+    "processing": "Validate required fields, classify intent and urgency, extract service and location, detect missing information, and route the enquiry for follow-up.",
+    "outputs": "A structured lead record, priority score, missing-information checklist, routing suggestion, and suggested response.",
+    "business_value": "Less manual triage, faster follow-up, more consistent records, and fewer incomplete bookings.",
+    "model_quality_note": "qwen3:4b omitted required fields; the evidence-based baseline was used."
+  }
+}

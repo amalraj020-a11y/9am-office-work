@@ -148,3 +148,4 @@
 {"runId": "2026-12-28-0900", "gmailDelivery": "PASS"}
 {"runId":"2026-12-28-2100","status":"NO_NEW_VERIFIED_BUSINESS","outreach":"NOT_SENT","report":"runs/2026-12-28-2100/report.md"}
 {"runId": "2026-12-28-2100", "gmailDelivery": "NO_NEW_VERIFIED_BUSINESS"}
+{"runId":"2026-12-29-0900","status":"PASS","business":"Dr. Saxena Integrative Medicine Private Ltd.","modelUsed":"qwen3:4b","tests":3,"report":"runs/2026-12-29-0900/report.md"}

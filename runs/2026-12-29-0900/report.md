@@ -14,7 +14,7 @@
 - OpenClaw: checked by the GitHub workflow before execution
 - Prototype: runs/2026-12-29-0900/prototype
 - Tests: PASS — 3 automated tests
-- Outreach: awaiting verified automated delivery result
+- Outreach: SENT_VERIFIED to info@drsaxenaclinic.com
 - Actual paid API cost: ₹0
 - Source fallback notes: Shuchi Laundry: already processed; GoCaters: already processed; Doorstep Fix: already processed; MobileMistri: already processed; Viva Laundry: already processed; EasyLaundry: already processed; MyKhana: already processed; Mamata Fertility Hospital: public email not shown on official site; Geetanjali Test Tube Baby Centre: fetch failed
 

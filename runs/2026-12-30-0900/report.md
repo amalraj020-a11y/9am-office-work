@@ -14,7 +14,7 @@
 - OpenClaw: checked by the GitHub workflow before execution
 - Prototype: runs/2026-12-30-0900/prototype
 - Tests: PASS — 3 automated tests
-- Outreach: awaiting verified automated delivery result
+- Outreach: SKIPPED_UNVERIFIED_OR_NON_ROLE_CONTACT
 - Actual paid API cost: ₹0
 - Source fallback notes: EasyLaundry: already processed; MyKhana: already processed; Shuchi Laundry: already processed; GoCaters: already processed; Doorstep Fix: already processed; MobileMistri: already processed; Viva Laundry: already processed; mahedipatnam: official URL is not HTTPS; Preeti Urology and Kidney Hospital: identity check failed; Shenoy Nursing Home: identity check failed; More: official URL is not HTTPS; Bristlecone Hospital: official URL is not HTTPS; Ankura Hospital for Women & Children: fetch failed; Muslim Maternity and Children's Hospital: fetch failed; Ravi Hospital: identity check failed; Stopiles: identity check failed; Smiline Dental Hospital: public email not shown on official site; Global Eye Hospital: public email not shown on official site; Himagiri Hospital: identity check failed; Sree Balaji Hospital: fetch failed; Maven Suites: identity check failed
 

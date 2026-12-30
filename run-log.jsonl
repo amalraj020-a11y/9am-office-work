@@ -152,3 +152,4 @@
 {"runId": "2026-12-29-0900", "gmailDelivery": "PASS"}
 {"runId":"2026-12-29-2100","status":"PASS","business":"Enchanting Travels","modelUsed":"qwen3:4b","tests":3,"report":"runs/2026-12-29-2100/report.md"}
 {"runId": "2026-12-29-2100", "gmailDelivery": "PASS"}
+{"runId":"2026-12-30-0900","status":"PASS","business":"Naturals","modelUsed":"qwen3:4b","tests":3,"report":"runs/2026-12-30-0900/report.md"}

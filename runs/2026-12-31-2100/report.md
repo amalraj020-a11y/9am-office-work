@@ -14,7 +14,7 @@
 - OpenClaw: checked by the GitHub workflow before execution
 - Prototype: runs/2026-12-31-2100/prototype
 - Tests: PASS — 3 automated tests
-- Outreach: awaiting verified automated delivery result
+- Outreach: SKIPPED_UNVERIFIED_OR_NON_ROLE_CONTACT
 - Actual paid API cost: ₹0
 - Source fallback notes: MyKhana: already processed; Shuchi Laundry: already processed; GoCaters: already processed; Doorstep Fix: already processed; MobileMistri: already processed; Viva Laundry: already processed; EasyLaundry: already processed; Oh Live Pune: public email not shown on official site; Shashwat Hospital: official URL is not HTTPS; Shashwat Hospital: official URL is not HTTPS; Mahesh Tutorials: HTTP 521; Vidnyan Kendra, Lohegaon: HTTP 404; Dilip Oak's Academy: public email not shown on official site; Kidzee: HTTP 429; Kaulgud Academy: public email not shown on official site; Lokmanya Multipurpose Co-Op. Society Ltd.: public email not shown on official site
 

@@ -14,7 +14,7 @@
 - OpenClaw: checked by the GitHub workflow before execution
 - Prototype: runs/2026-12-31-0900/prototype
 - Tests: PASS — 3 automated tests
-- Outreach: awaiting verified automated delivery result
+- Outreach: SKIPPED_UNVERIFIED_OR_NON_ROLE_CONTACT
 - Actual paid API cost: ₹0
 - Source fallback notes: MobileMistri: already processed; Viva Laundry: already processed; EasyLaundry: already processed; MyKhana: already processed; Shuchi Laundry: already processed; GoCaters: already processed; Doorstep Fix: already processed; Youth Alliance: public email not shown on official site; Embassy of Brazil: official URL is not HTTPS; Chandrani Pearls: public email not shown on official site; Empire Mart: identity check failed; Santana Delhi Guesthouse: official URL is not HTTPS; Ajay India Tours: fetch failed
 

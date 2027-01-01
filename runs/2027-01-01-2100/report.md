@@ -14,7 +14,7 @@
 - OpenClaw: checked by the GitHub workflow before execution
 - Prototype: runs/2027-01-01-2100/prototype
 - Tests: PASS — 3 automated tests
-- Outreach: awaiting verified automated delivery result
+- Outreach: SKIPPED_UNVERIFIED_OR_NON_ROLE_CONTACT
 - Actual paid API cost: ₹0
 - Source fallback notes: GoCaters: already processed; Doorstep Fix: already processed; MobileMistri: already processed; Viva Laundry: already processed; EasyLaundry: already processed; MyKhana: already processed; Shuchi Laundry: already processed; The Institute of Child Health and Hospital for Children's Blood Bank: fetch failed
 

@@ -14,7 +14,7 @@
 - OpenClaw: checked by the GitHub workflow before execution
 - Prototype: runs/2027-01-02-0900/prototype
 - Tests: PASS — 3 automated tests
-- Outreach: awaiting verified automated delivery result
+- Outreach: SENT_VERIFIED to info@arborbrewing.in
 - Actual paid API cost: ₹0
 - Source fallback notes: MobileMistri: already processed; Viva Laundry: already processed; EasyLaundry: already processed; MyKhana: already processed; Shuchi Laundry: already processed; GoCaters: already processed; Doorstep Fix: already processed; Ananya Hospital: public email not shown on official site
 

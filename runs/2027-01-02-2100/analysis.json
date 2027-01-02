@@ -1,0 +1,57 @@
+{
+  "runId": "2027-01-02-2100",
+  "business": {
+    "name": "Consulate General of the Russian Federation",
+    "url": "https://russiaconsulmumbai.mid.ru/",
+    "email": "consulate_mumbai@mail.ru",
+    "identity": [
+      "consulate",
+      "general",
+      "russian",
+      "federation"
+    ],
+    "hypothesis": "diplomatic enquiries may require manual qualification, routing, missing-detail follow-up, and status tracking."
+  },
+  "modelUsed": "qwen3:4b",
+  "modelErrors": [],
+  "sourceFailures": [
+    "MyKhana: already processed",
+    "Shuchi Laundry: already processed",
+    "GoCaters: already processed",
+    "Doorstep Fix: already processed",
+    "MobileMistri: already processed",
+    "Viva Laundry: already processed",
+    "EasyLaundry: already processed",
+    "Mannat Lands End (Shah Rukh Khan's Bungalow): identity check failed",
+    "Nanavati Hospital, Mumbai: fetch failed",
+    "Zenith Hospital, Malad West: identity check failed",
+    "Surana Sethia Hospital And Research Centre: public email not shown on official site",
+    "Dr Khandeparkar's Nursing Home: HTTP 500",
+    "Radhakrishna Clinic. Dr Bina Pansare: official URL is not HTTPS",
+    "Ashok Vihar: fetch failed",
+    "Dr.Bina Pansare ,  Child Specialist: official URL is not HTTPS",
+    "Lotus Ent Hospital, Mumbai: fetch failed",
+    "Platinum Hospitals: public email not shown on official site",
+    "Noble Plus Pharmacy: HTTP 403",
+    "Purohit Hospital: official URL is not HTTPS",
+    "Kaushalya Medical Foundation Trust Hospital, Mumbai: HTTP 404",
+    "Ameya Orthopaedic Centre: official URL is not HTTPS",
+    "Indian Overseas Bank: HTTP 404",
+    "The Irish House: public email not shown on official site",
+    "Zynova Heart Hospital: official URL is not HTTPS",
+    "Paramount General Hospital and ICCU: public email not shown on official site",
+    "Sangita Maternity Surgical and Diagnostic Centre: public email not shown on official site",
+    "Dr.Mukhi's Raj Hospital: official URL is not HTTPS",
+    "Fortis Hospital Blood Bank: HTTP 403",
+    "Thane Eye Care Hospital: public email not shown on official site"
+  ],
+  "analysis": {
+    "problem_hypothesis": "diplomatic enquiries may require manual qualification, routing, missing-detail follow-up, and status tracking. This is a hypothesis to validate with the business.",
+    "solution": "An AI-assisted enquiry qualification workflow that extracts the request type, location, urgency, and missing fields, then produces a structured lead and suggested follow-up.",
+    "inputs": "Public website enquiry or booking text, customer name and contact details, requested service, location, and preferred date or slot.",
+    "processing": "Validate required fields, classify intent and urgency, extract service and location, detect missing information, and route the enquiry for follow-up.",
+    "outputs": "A structured lead record, priority score, missing-information checklist, routing suggestion, and suggested response.",
+    "business_value": "Less manual triage, faster follow-up, more consistent records, and fewer incomplete bookings.",
+    "model_quality_note": "qwen3:4b omitted required fields; the evidence-based baseline was used."
+  }
+}

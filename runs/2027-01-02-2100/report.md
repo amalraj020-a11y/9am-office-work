@@ -14,7 +14,7 @@
 - OpenClaw: checked by the GitHub workflow before execution
 - Prototype: runs/2027-01-02-2100/prototype
 - Tests: PASS — 3 automated tests
-- Outreach: awaiting verified automated delivery result
+- Outreach: SKIPPED_UNVERIFIED_OR_NON_ROLE_CONTACT
 - Actual paid API cost: ₹0
 - Source fallback notes: MyKhana: already processed; Shuchi Laundry: already processed; GoCaters: already processed; Doorstep Fix: already processed; MobileMistri: already processed; Viva Laundry: already processed; EasyLaundry: already processed; Mannat Lands End (Shah Rukh Khan's Bungalow): identity check failed; Nanavati Hospital, Mumbai: fetch failed; Zenith Hospital, Malad West: identity check failed; Surana Sethia Hospital And Research Centre: public email not shown on official site; Dr Khandeparkar's Nursing Home: HTTP 500; Radhakrishna Clinic. Dr Bina Pansare: official URL is not HTTPS; Ashok Vihar: fetch failed; Dr.Bina Pansare ,  Child Specialist: official URL is not HTTPS; Lotus Ent Hospital, Mumbai: fetch failed; Platinum Hospitals: public email not shown on official site; Noble Plus Pharmacy: HTTP 403; Purohit Hospital: official URL is not HTTPS; Kaushalya Medical Foundation Trust Hospital, Mumbai: HTTP 404; Ameya Orthopaedic Centre: official URL is not HTTPS; Indian Overseas Bank: HTTP 404; The Irish House: public email not shown on official site; Zynova Heart Hospital: official URL is not HTTPS; Paramount General Hospital and ICCU: public email not shown on official site; Sangita Maternity Surgical and Diagnostic Centre: public email not shown on official site; Dr.Mukhi's Raj Hospital: official URL is not HTTPS; Fortis Hospital Blood Bank: HTTP 403; Thane Eye Care Hospital: public email not shown on official site
 
